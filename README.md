@@ -1,82 +1,74 @@
-Task 2: Analyze a Phishing Email Sample
-Objective
+# Task 2: Analyze a Phishing Email Sample
+
+## Objective
 Identify phishing characteristics in a suspicious email sample.
-Tools Used
-Notepad (to view the raw `.eml` source)
-MXToolbox Email Header Analyzer
-Email Sample
-A training phishing email that impersonates a bank ("SecureTrust Bank") with an "account suspended" alert. All domains use the reserved `.example` TLD and the IPs come from documentation ranges, so no link or server in it is real. The attachment is harmless placeholder text.
-Subject: URGENT: Your Account Has Been Suspended - Immediate Action Required !!
-Claimed sender: `support@securetrustbank.example`
-Steps Performed
-Opened `phishing_email.eml` in Notepad to view the full headers and HTML body
-Compared the `From`, `Reply-To`, `Return-Path` and `Message-ID` fields for spoofing
-Pasted the headers into MXToolbox and checked the SPF / DKIM / DMARC results and relay hops
-Compared each link's visible text with its real `href` destination
-Checked the attachment name and MIME type
-Read the body for urgent or threatening language and spelling errors
-Summarized the phishing indicators found
-Results
-Sender Analysis
-Field	Value	Problem
-From	`support@securetrustbank.example`	Claims to be the bank
-Reply-To	`securetrust.helpdesk2025@freemail-box.example`	Replies go to a free webmail account
-Return-Path	`bounce-7731@mailer-srv41.cheap-bulkmail.example`	Bounces go to a bulk-mail server
-Message-ID	`...@mailer-srv41.cheap-bulkmail.example`	Created on the bulk-mail server, not the bank's
-Header Analysis (MXToolbox)
-Check	Result	Meaning
-DMARC	Fail (no DMARC record found)	No policy protects the domain from spoofing
-SPF Alignment	Fail	Sending domain doesn't match the From domain
-SPF Authenticated	Fail	IP 203.0.113.47 is not allowed to send for this domain
-DKIM Alignment	Fail	No matching signature
-DKIM Authenticated	Fail	The message is not digitally signed
-Relay path: `localhost [198.51.100.23]` → `mailer-srv41.cheap-bulkmail.example [203.0.113.47]` → `mx.recipient-mail.example`. The email never passed through a bank mail server.
-Other header clues: `X-Mailer: PHPMailer 5.2.1` (a mass-mailing script) and `X-Priority: 1 (Highest)`.
-Link Analysis
-Visible Text	Real Destination	Problem
-`https://www.securetrustbank.example/verify`	`http://securetrust-verify-account.example/login.php?id=rahul.sharma`	Look-alike domain, plain HTTP, personalised tracking ID
-click here (unsubscribe)	`http://bit.ly.example/3xYz9Q`	URL shortener hides the destination
-Logo image	`http://securetrust-verify-account.example/img/logo.png`	Loaded from the phishing domain; confirms the email was opened
-Attachment Analysis
-File Name	MIME Type	Problem
-`Account_Statement.pdf.exe`	`application/octet-stream`	Double extension: Windows hides `.exe`, so the user sees `Account_Statement.pdf`
-Language Analysis
-Type	Examples
-Urgency	"URGENT", "Immediate Action Required", "within 24 hours"
-Threats	"permanently closed", "funds will be freezed", "legal action"
-Generic greeting	"Dear Valued Costumer"
-Spelling / grammar errors	Costumer, you're account, temporarly, informations, freezed, Departmant
-Phishing Indicators Summary
-#	Indicator	Category	Severity
-1	Reply-To goes to free webmail	Spoofing	High
-2	Return-Path and Message-ID from a bulk-mail server	Spoofing	High
-3	SPF / DKIM / DMARC all failed	Header	High
-4	Sent with PHPMailer from an unknown host	Header	Medium
-5	Link text doesn't match the real URL	Links	High
-6	URL shortener used	Links	Medium
-7	`.pdf.exe` executable attachment	Attachment	High
-8	24-hour deadline and legal threats	Social engineering	Medium
-9	Generic greeting	Social engineering	Low
-10	Multiple spelling and grammar errors	Language	Low
-Verdict: Phishing. The email is a credential-harvesting and malware-delivery attempt that impersonates a bank.
-Observation
-MXToolbox reported a received delay of 1803 seconds. Comparing the two `Received` timestamps by hand (21:44:19 UTC and 03:14:22 IST, which is 21:44:22 UTC) gives a gap of only about 3 seconds. The extra 30 minutes appears to come from the tool misreading the +05:30 time-zone offset.
-Recommended Actions
-Don't click links, open the attachment or reply
-Report the email using the mail client's "Report phishing" option
-Delete it and block the sender domain
-If anyone clicked: change the password, enable MFA and scan the device
-Screenshots
-File	Shows
-`mxtoolbox_result.png`	DMARC / SPF / DKIM results from MXToolbox
-`mxtoolbox_hops.png`	Relay hops showing the real origin of the email
-![MXToolbox Result](mxtoolbox_result.png)
-![Email Hops](mxtoolbox_hops.png)
-Files
-`phishing_email.eml`: the phishing email sample analysed
-`mxtoolbox_result.png`, `mxtoolbox_hops.png`: header analysis screenshots
-Key Learnings
-How to read raw email headers and spot a spoofed sender
-How SPF, DKIM and DMARC verify a sender, and what a failure means
-How to find a hidden link destination and a disguised attachment
-How attackers use urgency, fear and authority to push victims into acting quickly
+
+## Tools Used
+- Notepad (to view the raw `.eml` file)
+- MXToolbox Email Header Analyzer
+
+## Email Sample
+I analyzed a training phishing email that impersonates a bank. All domains use the reserved `.example` TLD and the IPs come from documentation ranges, so nothing in it is live or harmful.
+
+- Subject: URGENT: Your Account Has Been Suspended - Immediate Action Required !!
+- Claimed sender: `support@securetrustbank.example`
+- Attachment: `Account_Statement.pdf.exe`
+
+## Steps Performed
+1. Opened `phishing_email.eml` in Notepad to view the raw headers and body
+2. Compared the `From`, `Reply-To` and `Return-Path` fields for spoofing
+3. Pasted the headers into MXToolbox to check SPF, DKIM and DMARC
+4. Traced the `Received` headers to find the real origin of the email
+5. Compared each link's visible text with its real `href` destination
+6. Checked the attachment name, the language and the spelling
+
+## Results
+11 phishing indicators found. Verdict: **Phishing**.
+
+| Area | Field / Item | Value | Finding |
+|---|---|---|---|
+| Sender | From | `support@securetrustbank.example` | Pretends to be the bank |
+| Sender | Reply-To | `securetrust.helpdesk2025@freemail-box.example` | Replies go to free webmail |
+| Sender | Return-Path | `bounce-7731@mailer-srv41.cheap-bulkmail.example` | Sent from a bulk-mail server |
+| Header | SPF / DKIM / DMARC | Fail / None / Fail | Sender not authenticated |
+| Header | X-Mailer | `PHPMailer 5.2.1` | Mass-mailing script |
+| Link | Visible text | `https://www.securetrustbank.example/verify` | Looks like the real bank |
+| Link | Real destination | `http://securetrust-verify-account.example/login.php` | Look-alike domain, no HTTPS |
+| Link | Unsubscribe | `http://bit.ly.example/3xYz9Q` | URL shortener hides destination |
+| Attachment | File name | `Account_Statement.pdf.exe` | Executable disguised as a PDF |
+| Language | Body text | "URGENT", "within 24 hours", "legal action" | Urgency and threats |
+| Language | Greeting / spelling | "Dear Valued Costumer", temporarly, informations, freezed | Generic greeting, many errors |
+
+## Risk Analysis
+| Indicator | Risk | Explanation | Mitigation |
+|---|---|---|---|
+| Spoofed sender / Reply-To | High | Pretends to be the bank; replies go to the attacker | Check the real address, not just the display name |
+| SPF / DKIM / DMARC fail | High | Proves the email did not come from the bank's servers | Mail servers should reject or quarantine failed mail |
+| Mismatched link | High | Leads to a fake login page that steals credentials | Hover over links before clicking; type the bank URL manually |
+| `.pdf.exe` attachment | High | Opening it would run malware | Never open unexpected attachments; show file extensions in Windows |
+| URL shortener | Medium | Hides where the link really goes | Expand short links with a URL checker before visiting |
+| Urgency and threats | Medium | Pressures the victim to act without thinking | Stop and verify through the bank's official phone or website |
+| Generic greeting / spelling errors | Low | Signs of mass, careless phishing | Treat unpersonalised, error-filled emails with suspicion |
+
+## Header Analysis Observation
+Tool used: MXToolbox Email Header Analyzer
+
+- All five checks failed: DMARC Compliant (no DMARC record found), SPF Alignment, SPF Authenticated, DKIM Alignment and DKIM Authenticated.
+- The relay path was `localhost [198.51.100.23]` → `mailer-srv41.cheap-bulkmail.example [203.0.113.47]` → `mx.recipient-mail.example`. The email never passed through a bank mail server.
+- MXToolbox showed a received delay of 1803 seconds, but the header timestamps (21:44:19 UTC and 03:14:22 IST) are only about 3 seconds apart. The extra 30 minutes looks like the tool misreading the +05:30 time-zone offset.
+
+## Screenshots
+| File | Shows |
+|---|---|
+| `mxtoolbox_result.png` | DMARC, SPF and DKIM results from MXToolbox |
+| `mxtoolbox_hops.png` | Relay hops showing the real origin of the email |
+
+## Files
+- `phishing_email.eml`: the phishing email sample analyzed
+- `mxtoolbox_result.png`, `mxtoolbox_hops.png`: header analysis screenshots
+
+## Key Learnings
+- How to read raw email headers and spot a spoofed sender
+- How SPF, DKIM and DMARC verify a sender, and what a failure means
+- How to find a link's real destination and spot a disguised attachment
+- Phishing relies on urgency, fear and authority to make victims act without thinking
