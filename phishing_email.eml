@@ -1,0 +1,67 @@
+Return-Path: <bounce-7731@mailer-srv41.cheap-bulkmail.example>
+Received: from mailer-srv41.cheap-bulkmail.example (unknown [203.0.113.47])
+	by mx.recipient-mail.example (Postfix) with ESMTP id 4F2A1C0042
+	for <rahul.sharma@recipient-mail.example>; Mon, 26 May 2025 03:14:22 +0530 (IST)
+Received: from [198.51.100.23] (helo=localhost)
+	by mailer-srv41.cheap-bulkmail.example with esmtpa (Exim 4.94)
+	id 1uJx2K-0003Lq-9Z; Sun, 25 May 2025 21:44:19 +0000
+Authentication-Results: mx.recipient-mail.example;
+	spf=fail (sender IP is 203.0.113.47) smtp.mailfrom=securetrustbank.example;
+	dkim=none (message not signed);
+	dmarc=fail action=none header.from=securetrustbank.example
+Received-SPF: Fail (protection.recipient-mail.example: domain of securetrustbank.example does not designate 203.0.113.47 as permitted sender)
+From: "SecureTrust Bank Support" <support@securetrustbank.example>
+Reply-To: securetrust.helpdesk2025@freemail-box.example
+To: rahul.sharma@recipient-mail.example
+Subject: URGENT: Your Account Has Been Suspended - Immediate Action Required !!
+Date: Sun, 25 May 2025 21:44:19 +0000
+Message-ID: <20250525214419.7731@mailer-srv41.cheap-bulkmail.example>
+X-Mailer: PHPMailer 5.2.1
+X-Priority: 1 (Highest)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==BOUNDARY_MAIN=="
+
+--==BOUNDARY_MAIN==
+Content-Type: multipart/alternative; boundary="==BOUNDARY_ALT=="
+
+--==BOUNDARY_ALT==
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Valued Costumer,
+
+We have detected unusual sign-in activity on you're account. For your security, your account has been temporarly suspended.
+
+You must verify your informations within 24 hours or your account will be permanently closed and all funds will be freezed.
+
+Verify now: https://www.securetrustbank.example/verify
+
+Failure to comply will result in legal action.
+
+Regards,
+SecureTrust Bank Security Departmant
+
+--==BOUNDARY_ALT==
+Content-Type: text/html; charset="UTF-8"
+
+<html><body style="font-family:Arial">
+<img src="http://securetrust-verify-account.example/img/logo.png" alt="SecureTrust Bank">
+<p>Dear Valued Costumer,</p>
+<p>We have detected unusual sign-in activity on you're account. For your security, your account has been <b>temporarly suspended</b>.</p>
+<p style="color:red"><b>You must verify your informations within 24 hours or your account will be permanently closed and all funds will be freezed.</b></p>
+<p><a href="http://securetrust-verify-account.example/login.php?id=rahul.sharma">https://www.securetrustbank.example/verify</a></p>
+<p>Failure to comply will result in legal action.</p>
+<p>Please also review the attached account statement.</p>
+<p>Regards,<br>SecureTrust Bank Security Departmant</p>
+<p style="font-size:9px">To unsubscribe <a href="http://bit.ly.example/3xYz9Q">click here</a></p>
+</body></html>
+
+--==BOUNDARY_ALT==--
+
+--==BOUNDARY_MAIN==
+Content-Type: application/octet-stream; name="Account_Statement.pdf.exe"
+Content-Disposition: attachment; filename="Account_Statement.pdf.exe"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBhIGhhcm1sZXNzIHBsYWNlaG9sZGVyIGZvciB0cmFpbmluZy4gTm8gcmVhbCBtYWx3YXJlLgo=
+
+--==BOUNDARY_MAIN==--
